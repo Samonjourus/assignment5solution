@@ -1,24 +1,23 @@
-﻿using MongoDB.Bson;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace DBConnector;
 
-public class MongoConnector : DataStore
+public class MongoConnector : IDBConnector
 {
-    private string m_connectionString;
+    private readonly string _connectionString;
 
     public MongoConnector(string connectionString)
     {
-        m_connectionString = connectionString;
+        _connectionString = connectionString;
     }
 
-    public async Task<bool> ping()
+    public async Task<bool> Ping()
     {
         try
         {
-            var client = new MongoClient(m_connectionString);
-            // Ping the database
-            var database = client.GetDatabase("admin"); // "admin" is safe to use for ping
+            var client = new MongoClient(_connectionString);
+            var database = client.GetDatabase("admin");
             var command = new BsonDocument("ping", 1);
             var result = await database.RunCommandAsync<BsonDocument>(command);
 
